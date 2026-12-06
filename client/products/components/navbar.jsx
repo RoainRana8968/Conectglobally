@@ -19,7 +19,7 @@ const Navbar = () => {
                     <div className='text-4xl py-2 px-1 border-black border-2 mr-2 rounded-full bg-blue-400'><FontAwesomeIcon icon={faGlobe} className="text-black" /></div>   <h1 className='text-3xl font-bold text-'>connectGlobally</h1>
                 </div>
                 <div className='mr-10'>
-                    <Link to={"/login"} className='font-semibold text-gray-600'>Home</Link>
+                    <Link to={"/"} className='font-semibold text-gray-600'>Home</Link>
                 </div>
                 <div className='mr-10'>
                     <Link to={"/products"} className='font-semibold text-gray-600'>Products</Link>
