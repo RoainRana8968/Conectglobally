@@ -78,16 +78,16 @@ const HostOrderHistory = () => {
 
     if (loading) {
         return (
-            <div className="h-screen w-screen flex items-center justify-center bg-slate-50">
+            <div className="flex min-h-screen w-full items-center justify-center bg-slate-50 px-4">
                 <p className="text-xl font-semibold text-slate-600">Loading order history...</p>
             </div>
         );
     }
 
     return (
-        <div className='h-screen w-screen flex bg-slate-50'>
+        <div className='flex min-h-screen w-full flex-col bg-slate-50 lg:flex-row'>
             <Hostsidebar name={host.name} email={host.email}/>
-            <div className='flex-1 flex flex-col overflow-y-auto'>
+            <div className='flex min-w-0 flex-1 flex-col overflow-y-auto'>
                 {/* Header */}
                 <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 md:px-10 py-8 relative overflow-hidden">
                     <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full" />
@@ -135,7 +135,7 @@ const HostOrderHistory = () => {
                                 return (
                                     <div
                                         key={order._id}
-                                        className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow p-4 flex items-center gap-4"
+                                        className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:gap-4"
                                     >
                                         <img
                                             src={order.productImage}
@@ -154,12 +154,12 @@ const HostOrderHistory = () => {
                                             </p>
                                         </div>
 
-                                        <div className="text-right shrink-0">
+                                        <div className="shrink-0 text-left sm:text-right">
                                             <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border bg-green-50 text-green-700 border-green-200">
                                                 <FontAwesomeIcon icon={faCircleCheck} />
                                                 Delivered
                                             </span>
-                                            <p className="flex items-center justify-end gap-1.5 text-xs text-gray-400 mt-2">
+                                            <p className="mt-2 flex items-center gap-1.5 text-xs text-gray-400 sm:justify-end">
                                                 <FontAwesomeIcon icon={faCalendarDay} />
                                                 {deliveredDate
                                                     ? new Date(deliveredDate).toLocaleDateString("en-IN", {

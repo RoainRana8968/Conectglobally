@@ -105,18 +105,18 @@ const Editproduct = () => {
 
     return (
         <div>
-            <div className='  h-screen  w-screen flex'>
+            <div className='flex min-h-screen w-full flex-col lg:flex-row'>
                 <Hostsidebar></Hostsidebar>
-                <div className='flex-1 flex flex-col font-semibold'>
+                <div className='flex min-w-0 flex-1 flex-col font-semibold'>
                     <div className='flex justify-center mt-3'>
-                        <h1 className='text-5xl text-blue-600'>Edit your product</h1>
+                        <h1 className='px-3 text-center text-3xl text-blue-600 sm:text-5xl'>Edit your product</h1>
                     </div>
 
 
-                    <div className='flex-1 bg-yellow-100 mt-4 p-3 grid sm:grid-cols-1 md:grid-cols-[2fr_3fr] gap-y-5'>
-                        <div>
+                    <div className='mt-4 grid flex-1 grid-cols-1 gap-5 bg-yellow-100 p-3 md:grid-cols-[2fr_3fr] sm:p-5'>
+                        <div className="flex justify-center md:justify-start">
                             <div
-                                className="bg-white rounded-xl shadow-md p-4 h-[400px] w-full max-w-[400px]"
+                                className="h-auto w-full max-w-[400px] rounded-xl bg-white p-4 shadow-md"
                                 key={product._id || product.id}
                             >
                                 <img
@@ -125,7 +125,7 @@ const Editproduct = () => {
                                     className="h-40 w-full object-cover rounded-lg mb-4"
                                 />
 
-                                <p className="flex items-center gap-2 text-lg font-semibold ">
+                                <p className="flex min-w-0 items-center gap-2 break-words text-lg font-semibold">
                                     <FontAwesomeIcon icon={faTag} className="text-gray-600" />
                                     {product.title}
 
@@ -157,8 +157,8 @@ const Editproduct = () => {
 
 
                         </div>
-                        <div className="flex-1 overflow-y-auto">
-                            <form className="bg-white rounded-xl shadow-md p-6 max-w-2xl mx-auto" onSubmit={handleChange}>
+                        <div className="min-w-0 flex-1">
+                            <form className="mx-auto w-full max-w-2xl rounded-xl bg-white p-4 shadow-md sm:p-6" onSubmit={handleChange}>
 
                                 {/* Product Title */}
                                 <div className="mb-4">
@@ -291,7 +291,7 @@ const Editproduct = () => {
                                 </div>
 
                                 {/* Buttons */}
-                                <div className="flex justify-end gap-4">
+                                <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row sm:gap-4">
 
                                     <button
                                         type="reset"

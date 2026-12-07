@@ -60,16 +60,16 @@ const Newproduct = () => {
 
 
     return (
-        <div className="h-screen w-screen">
-            <div className="h-full w-full flex">
+        <div className="min-h-screen w-full">
+            <div className="flex min-h-screen w-full flex-col lg:flex-row">
                 <Hostsidebar />
 
                 {/* Right Content */}
-                <div className="flex-1 flex flex-col bg-gray-100">
+                <div className="flex min-w-0 flex-1 flex-col bg-gray-100">
 
                     {/* Navbar */}
                     <div className="sticky top-0 bg-white shadow-md px-6 py-3 z-10">
-                        <div className="flex items-center justify-between gap-4">
+                        <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
                             <div className="flex-1 max-w-2xl relative">
                                 <input
                                     type="text"
@@ -84,7 +84,7 @@ const Newproduct = () => {
                             </div>
 
                             <button
-                                className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl"
+                                className="rounded-xl bg-blue-600 px-4 py-3 text-white hover:bg-blue-700 sm:px-5"
                                 onClick={() => navigate("/viewproducts")}
                             >
                                 Back to Products
@@ -93,7 +93,7 @@ const Newproduct = () => {
                     </div>
 
                     {/* Form Section */}
-                    <div className="flex-1 overflow-y-auto bg-gray-100 p-6">
+                    <div className="flex-1 overflow-y-auto bg-gray-100 p-3 sm:p-6">
                         <form className="w-full max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8" onSubmit={addnewproduct}>
 
                             <h1 className="text-3xl font-bold text-gray-800 mb-8">

@@ -41,9 +41,9 @@ const Userlogin = () => {
     return (
         <>  <Navbar></Navbar>
 
-            <div className="min-h-screen bg-gray-100 pt-20 flex justify-center items-center">
+            <div className="min-h-screen bg-gray-100 px-3 pb-8 pt-24 flex justify-center items-start sm:px-6 sm:pt-28 sm:items-center">
 
-                <div className="w-[90%] max-w-6xl bg-white rounded-xl shadow-lg p-6">
+                <div className="w-full max-w-6xl rounded-xl bg-white p-4 shadow-lg sm:p-6">
 
                     {/* Header */}
 
@@ -53,7 +53,7 @@ const Userlogin = () => {
                             <FontAwesomeIcon icon={faGlobe} />
                         </div>
 
-                        <h1 className="text-3xl font-bold">
+                        <h1 className="text-center text-2xl font-bold sm:text-3xl">
                             Connect Globally
                         </h1>
 
@@ -80,7 +80,7 @@ const Userlogin = () => {
                         Personal Details
                     </h2>
 
-                    <div className="grid grid-cols-2 gap-4 mb-3">
+                    <div className="mb-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                         <input placeholder="Name" className="border rounded-lg p-2" value={name} onChange={(e) => setname(e.target.value)} required/>
 

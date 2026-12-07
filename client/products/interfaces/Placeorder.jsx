@@ -86,19 +86,19 @@ const PlaceOrder = () => {
 
     return (
         <div>
-            <div className='h-screen w-screen flex bg-slate-50'>
+            <div className='flex min-h-screen w-full flex-col bg-slate-50 lg:flex-row'>
                 <Sidebar></Sidebar>
-                <div className='flex-1 flex flex-col font-semibold overflow-y-auto'>
+                <div className='flex min-w-0 flex-1 flex-col overflow-y-auto font-semibold'>
                     <div className='flex flex-col items-center mt-6 mb-2'>
-                        <h1 className='text-4xl md:text-5xl text-blue-700 tracking-tight'>Place your order</h1>
-                        <p className='text-sm text-gray-400 font-normal mt-1'>Review the product and add your delivery details</p>
+                        <h1 className='text-center text-3xl tracking-tight text-blue-700 sm:text-4xl md:text-5xl'>Place your order</h1>
+                        <p className='mt-1 px-4 text-center text-sm font-normal text-gray-400'>Review the product and add your delivery details</p>
                     </div>
 
-                    <div className='flex-1 mt-4 p-3 md:p-6 grid sm:grid-cols-1 md:grid-cols-[2fr_3fr] gap-6 items-start'>
+                    <div className='mt-4 grid flex-1 grid-cols-1 items-start gap-6 p-3 sm:p-4 md:grid-cols-[2fr_3fr] md:p-6'>
 
                         {/* Product card */}
                         <div
-                            className="bg-white rounded-2xl shadow-lg shadow-slate-200/60 p-5 w-full max-w-[400px] border border-slate-100 sticky top-6"
+                            className="w-full max-w-[400px] rounded-2xl border border-slate-100 bg-white p-4 shadow-lg shadow-slate-200/60 md:sticky md:top-6 sm:p-5"
                             key={product._id || product.id}
                         >
                             <img
@@ -107,7 +107,7 @@ const PlaceOrder = () => {
                                 className="h-44 w-full object-cover rounded-xl mb-4"
                             />
 
-                            <p className="flex items-center gap-2 text-xl font-bold text-slate-800">
+                            <p className="flex min-w-0 items-center gap-2 break-words text-xl font-bold text-slate-800">
                                 <FontAwesomeIcon icon={faTag} className="text-blue-500 text-base" />
                                 {product.title}
                             </p>
@@ -211,7 +211,7 @@ const PlaceOrder = () => {
                                 )}
 
                                 {/* Buttons */}
-                                <div className="flex justify-end gap-3 mt-6">
+                                <div className="mt-6 flex flex-col-reverse justify-end gap-3 sm:flex-row">
                                     <button
                                         type="button"
                                         onClick={() => navigate(-1)}

@@ -111,14 +111,14 @@ const ShipperDashboard = () => {
     }
 
     return (
-        <div className='h-screen w-screen'>
-            <div className='h-screen w-screen flex'>
+        <div className='min-h-screen w-full'>
+            <div className='flex min-h-screen w-full flex-col lg:flex-row'>
                 <ShipperSidebar name={shipper?.name} email={shipper?.email}></ShipperSidebar>
-                <div className="flex-1 bg-slate-50 overflow-y-auto">
-                    <div className="max-w-6xl mx-auto px-6 md:px-10 py-8">
+                <div className="min-w-0 flex-1 overflow-y-auto bg-slate-50">
+                    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:px-10 md:py-8">
 
                         {/* Header */}
-                        <div className="flex items-center justify-between mb-8">
+                        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                                 <h1 className="text-2xl md:text-3xl font-bold text-slate-800">
                                     Welcome back{shipper?.name ? `, ${shipper.name}` : ""}
@@ -129,7 +129,7 @@ const ShipperDashboard = () => {
                             </div>
                             <Link
                                 to={"/shipperhistory"}
-                                className="hidden md:flex items-center gap-2 bg-white border border-slate-200 text-slate-600 font-medium px-4 py-2.5 rounded-xl shadow-sm hover:bg-slate-50 transition-colors"
+                                className="flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50"
                             >
                                 <FontAwesomeIcon icon={faClockRotateLeft} />
                                 Delivery History

@@ -118,15 +118,15 @@ console.log(err);
     }
 
     return (
-        <div className='h-screen w-screen'>
-            <div className='h-screen w-screen flex'>
+        <div className='min-h-screen w-full'>
+            <div className='flex min-h-screen w-full flex-col lg:flex-row'>
                 <Hostsidebar name={host.name} email={host.email}></Hostsidebar>
 
                 {/* Flash / Toast message */}
                 {toast && (
-                    <div className='fixed top-6 right-6 z-50 animate-[fadeIn_0.2s_ease-out]'>
+                    <div className='fixed right-3 top-3 z-50 max-w-[calc(100vw-1.5rem)] animate-[fadeIn_0.2s_ease-out] sm:right-6 sm:top-6'>
                         <div
-                            className={`flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg border text-sm font-medium min-w-[260px] ${toast.type === "success"
+                            className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-lg ${toast.type === "success"
                                     ? "bg-green-50 border-green-200 text-green-700"
                                     : "bg-red-50 border-red-200 text-red-700"
                                 }`}
@@ -146,8 +146,8 @@ console.log(err);
                     </div>
                 )}
 
-                <div className='flex-1 bg-white overflow-y-auto'>
-                    <div className='max-w-4xl mx-auto px-6 py-8'>
+                <div className='min-w-0 flex-1 overflow-y-auto bg-white'>
+                    <div className='mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8'>
                         {/* Header */}
                         <div className='mb-8'>
                             <h1 className='text-2xl md:text-3xl font-bold text-gray-900'>Settings</h1>
@@ -175,7 +175,7 @@ console.log(err);
                             </div>
 
                             {/* Content */}
-                            <div className='flex-1 bg-white border border-gray-200 rounded-xl p-6 shadow-sm'>
+                            <div className='min-w-0 flex-1 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6'>
                                 {activeTab === 'profile' && (
                                     <div>
                                         <h2 className='text-lg font-semibold text-gray-900 mb-6'>Profile Information</h2>

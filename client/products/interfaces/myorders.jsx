@@ -156,7 +156,7 @@ const MyOrder = () => {
 
     if (loading) {
         return (
-            <div className="h-screen w-screen flex items-center justify-center bg-slate-50">
+            <div className="flex min-h-screen w-full items-center justify-center bg-slate-50 px-4">
                 <p className="text-xl font-semibold text-slate-600">Loading your orders...</p>
             </div>
         );
@@ -167,11 +167,11 @@ const MyOrder = () => {
         .filter((o) => !isDeliveredExpired(o));
 
     return (
-        <div className='h-screen w-screen flex bg-slate-50'>
+        <div className='flex min-h-screen w-full flex-col bg-slate-50 lg:flex-row'>
             <Sidebar />
-            <div className='flex-1 flex flex-col overflow-y-auto'>
-                <div className='flex flex-col items-center mt-6 mb-2'>
-                    <h1 className='text-4xl md:text-5xl text-blue-700 font-semibold tracking-tight'>
+            <div className='flex min-w-0 flex-1 flex-col overflow-y-auto'>
+                <div className='mt-6 mb-2 flex flex-col items-center px-4'>
+                    <h1 className='text-center text-3xl font-semibold tracking-tight text-blue-700 sm:text-4xl md:text-5xl'>
                         Your Orders
                     </h1>
                     <p className='text-sm text-gray-400 font-normal mt-1'>
@@ -193,7 +193,7 @@ const MyOrder = () => {
                         </p>
                     </div>
                 ) : (
-                    <div className='p-4 md:p-6 grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+                    <div className='grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:p-6'>
                         {visibleOrders.map((order) => {
                             const displayStatus = order.productRemoved ? "Out of Stock" : order.status;
                             const s = statusStyles[displayStatus] || statusStyles.Pending;
@@ -229,8 +229,8 @@ const MyOrder = () => {
                                     </p>
 
                                     <div className="p-5">
-                                        <div className="flex items-center justify-between mb-3">
-                                            <p className="flex items-center gap-2 text-lg font-bold text-slate-800">
+                                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                            <p className="flex min-w-0 items-center gap-2 text-lg font-bold text-slate-800">
                                                 <FontAwesomeIcon icon={faTag} className="text-blue-500 text-sm" />
                                                 {title}
                                             </p>

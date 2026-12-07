@@ -67,8 +67,8 @@ const Usersignup = () => {
   return (
     <>
       <Navbar></Navbar>
-      <div className="min-h-screen w-full flex justify-center items-center bg-gray-100 pt-30">
-        <div className="w-[90%] max-w-7xl bg-white rounded-xl shadow-xl border border-gray-300 p-6">
+      <div className="min-h-screen w-full flex justify-center items-start bg-gray-100 px-3 pb-8 pt-24 sm:items-center sm:px-6 sm:pt-28">
+        <div className="w-full max-w-7xl rounded-xl border border-gray-300 bg-white p-4 shadow-xl sm:p-6">
 
           {/* Header */}
           <div className="flex justify-center items-center border-b pb-4">
@@ -76,7 +76,7 @@ const Usersignup = () => {
               <FontAwesomeIcon icon={faGlobe} />
             </div>
 
-            <h1 className="text-3xl font-bold">
+            <h1 className="text-center text-2xl font-bold sm:text-3xl">
               Connect Globally
             </h1>
           </div>
@@ -98,7 +98,7 @@ const Usersignup = () => {
             Personal Details
           </h2>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             <div>
               <h3>Your Number</h3>
@@ -188,7 +188,7 @@ const Usersignup = () => {
             Address
           </h2>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             <div>
               <h3>Street</h3>

@@ -154,21 +154,21 @@ const Userdashboard = () => {
 
 
   return (
-    <div className="h-screen w-screen bg-slate-50 flex overflow-y-auto">
-      <div className="h-full w-full flex">
+    <div className="flex min-h-screen w-full flex-col overflow-y-auto bg-slate-50 lg:flex-row">
+      <div className="flex min-h-screen w-full flex-col lg:flex-row">
         <Sidebar />
 
-        <div className="flex-1 p-6 md:p-8">
+        <div className="min-w-0 flex-1 p-4 sm:p-6 md:p-8">
           {/* ── Header banner ──────────────────────────────────────── */}
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 p-6 md:p-8 mb-8 shadow-lg shadow-blue-600/20">
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full" />
             <div className="absolute -bottom-16 -right-24 w-56 h-56 bg-white/10 rounded-full" />
-            <div className="relative flex items-center gap-4">
+            <div className="relative flex items-center gap-3 sm:gap-4">
               <div className="w-14 h-14 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-white text-lg font-bold backdrop-blur-sm">
                 {initials}
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl md:text-3xl">
                   Welcome back{user?.name ? `, ${user.name}` : ""}
                 </h1>
                 <p className="text-blue-100 text-sm mt-1">

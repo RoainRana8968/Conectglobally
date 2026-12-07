@@ -63,21 +63,21 @@ const ShipperHistory = () => {
 
     if (loading) {
         return (
-            <div className="h-screen w-screen flex items-center justify-center bg-slate-50">
+            <div className="flex min-h-screen w-full items-center justify-center bg-slate-50 px-4">
                 <p className="text-xl font-semibold text-slate-600">Loading delivery history...</p>
             </div>
         );
     }
 
     return (
-        <div className="h-screen w-screen flex bg-slate-50">
+        <div className="flex min-h-screen w-full bg-slate-50">
             <div className="flex-1 flex flex-col overflow-y-auto">
-                <div className="flex flex-col items-center mt-6 mb-2 px-4">
-                    <Link className='absolute left-20 top-10 text-blue-600 font-semibold' to={"/shipperdashboard"}>
+                <div className="mt-6 mb-2 flex flex-col items-center gap-3 px-4">
+                    <Link className='flex w-full max-w-5xl items-center gap-2 font-semibold text-blue-600' to={"/shipperdashboard"}>
                         <FontAwesomeIcon icon={faArrowLeft}/><span> Back</span>
                     </Link>
 
-                    <h1 className="text-4xl md:text-5xl text-blue-700 font-semibold tracking-tight">
+                    <h1 className="text-center text-3xl font-semibold tracking-tight text-blue-700 sm:text-4xl md:text-5xl">
                         Delivery History
                     </h1>
                     <p className="text-sm text-gray-400 font-normal mt-1">
@@ -109,7 +109,7 @@ const ShipperHistory = () => {
                         {visibleOrders.map((order) => (
                             <div
                                 key={order._id}
-                                className="bg-white rounded-2xl shadow-md shadow-slate-200/60 border border-slate-100 w-full flex flex-col md:flex-row overflow-hidden"
+                                className="flex w-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-md shadow-slate-200/60 md:flex-row"
                             >
                                 <img
                                     src={order.productImage}
@@ -119,8 +119,8 @@ const ShipperHistory = () => {
 
                                 <div className="flex-1 p-6 flex flex-col justify-between">
                                     <div>
-                                        <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                                            <p className="flex items-center gap-2 text-2xl font-bold text-slate-800">
+                                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                            <p className="flex min-w-0 items-center gap-2 break-words text-xl font-bold text-slate-800 sm:text-2xl">
                                                 <FontAwesomeIcon icon={faTag} className="text-blue-500 text-lg" />
                                                 {order.productTitle}
                                             </p>

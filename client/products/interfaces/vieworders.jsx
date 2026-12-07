@@ -186,18 +186,18 @@ const Vieworders = () => {
 
     if (loading) {
         return (
-            <div className="h-screen w-screen flex items-center justify-center bg-slate-50">
+            <div className="flex min-h-screen w-full items-center justify-center bg-slate-50 px-4">
                 <p className="text-xl font-semibold text-slate-600">Loading orders...</p>
             </div>
         );
     }
 
     return (
-        <div className='h-screen w-screen flex bg-slate-50'>
+        <div className='flex min-h-screen w-full flex-col bg-slate-50 lg:flex-row'>
             <Hostsidebar email={host.email} name={host.name} />
-            <div className='flex-1 flex flex-col overflow-y-auto'>
-                <div className='flex flex-col items-center mt-6 mb-2'>
-                    <h1 className='text-4xl md:text-5xl text-blue-700 font-semibold tracking-tight'>
+            <div className='flex min-w-0 flex-1 flex-col overflow-y-auto'>
+                <div className='mt-6 mb-2 flex flex-col items-center px-4'>
+                    <h1 className='text-center text-3xl font-semibold tracking-tight text-blue-700 sm:text-4xl md:text-5xl'>
                         All Orders
                     </h1>
                     <p className='text-sm text-gray-400 font-normal mt-1'>
@@ -232,8 +232,8 @@ const Vieworders = () => {
                                 <div className="flex-1 p-6 flex flex-col justify-between">
                                     <div>
                                         {/* Title + Dynamic Status Badge */}
-                                        <div className="flex items-center justify-between mb-3">
-                                            <p className="flex items-center gap-2 text-2xl font-bold text-slate-800">
+                                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                            <p className="flex min-w-0 items-center gap-2 break-words text-xl font-bold text-slate-800 sm:text-2xl">
                                                 <FontAwesomeIcon icon={faTag} className="text-blue-500 text-lg" />
                                                 {order.productTitle}
                                             </p>

@@ -49,7 +49,7 @@ const Userprotectedwrapper = ({ children }) => {
 
     if (loading) {
         return (
-            <div className="flex justify-center items-center h-screen">
+            <div className="flex min-h-screen w-full justify-center items-center px-4">
                 <h2>Loading...</h2>
             </div>
         );

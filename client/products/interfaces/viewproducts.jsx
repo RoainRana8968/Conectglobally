@@ -109,13 +109,13 @@ const Viewproducts = () => {
   });
 
   return (
-    <div className="h-screen w-screen flex">
+    <div className="flex min-h-screen w-full flex-col lg:flex-row">
     <Hostsidebar email={host.email} name={host.name} />
 
-      <div className="flex-1 bg-gray-100">
+      <div className="min-w-0 flex-1 bg-gray-100">
         {/* Top Navbar */}
         <div className="sticky top-0 bg-white shadow-md px-6 py-3 z-10">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
             {/* Search Bar */}
             <div className="flex-1 max-w-2xl relative">
               <input
@@ -133,7 +133,7 @@ const Viewproducts = () => {
             </div>
 
             {/* Button */}
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl whitespace-nowrap transition" onClick={() => {
+            <button className="whitespace-nowrap rounded-xl bg-blue-600 px-4 py-3 text-white transition hover:bg-blue-700 sm:px-5" onClick={() => {
               navigate("/newproduct")
             }}>
               Add New Product
@@ -142,7 +142,7 @@ const Viewproducts = () => {
         </div>
 
         {/* Page Content */}
-        <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:p-6">
           {visibleProducts.length > 0 ? (
             visibleProducts.map((currpro) => (
               <div
@@ -155,7 +155,7 @@ const Viewproducts = () => {
                   className="h-40 w-full object-cover rounded-lg mb-4"
                 />
 
-                <p className="flex items-center gap-2 text-lg font-semibold mb-2">
+                <p className="mb-2 flex min-w-0 items-center gap-2 break-words text-lg font-semibold">
                   <FontAwesomeIcon icon={faTag} className="text-gray-600" />
                   {currpro.title}
 
@@ -177,7 +177,7 @@ const Viewproducts = () => {
 
                 </p>
 
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <button className="flex items-center gap-2 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-100 transition" onClick={() => {
                     navigate(`/editproduct/${currpro._id}`)
                   }}>

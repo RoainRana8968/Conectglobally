@@ -143,9 +143,9 @@ const Hostdashboard = () => {
   `;
 
   return (
-    <div className="h-screen w-screen flex bg-slate-50">
+    <div className="flex min-h-screen w-full flex-col bg-slate-50 lg:flex-row">
       <Hostsidebar email={host.email} name={host.name} />
-      <div className="flex-1 overflow-y-auto p-6 md:p-8">
+      <div className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
           <div>
